@@ -1,0 +1,8 @@
+IMÁGENES PROVISIONALES (generadas con código, sin copyright).
+Sustitúyelas por las tuyas conservando el nombre (PNG o WebP con transparencia real, ~512 px):
+  img-01-gatito.png               -> 1) gatito tierno
+  img-02-gatito-corazon.png       -> 2) gatito abrazando un corazón
+  img-03-osito-corazon.png        -> 3) osito con corazón
+  img-04-ilustracion-romantica.png-> 4) ilustración romántica
+  img-05-corazon.png              -> 5) dibujo de corazón
+Si usas WebP o cambias los nombres, edita la lista LV.IMAGE_SOURCES en js/image-tunnel.js.

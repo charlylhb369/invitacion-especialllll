@@ -1,0 +1,1 @@
+Carpeta reservada. El osito es un SVG construido en js/bear.js (no usa imágenes).

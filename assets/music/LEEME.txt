@@ -1,0 +1,4 @@
+Coloca aquí tu canción:
+  cancion.mp3   y/o   cancion.ogg
+(o cambia las rutas <source> en index.html, justo debajo del comentario
+ "AQUÍ INSERTAR EL AUDIO PERSONALIZADO").

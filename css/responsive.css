@@ -1,0 +1,19 @@
+@media (max-width:640px){
+  #box{width:96vw;height:min(90vh,780px);height:min(90dvh,780px)}
+  #box.mode-story #bearWrap{height:30cqh;width:calc(30cqh*.8696);right:2cqw;bottom:7cqh}
+  #chBody{padding-bottom:26cqh}
+  #chText{font-size:clamp(1.12rem,5.2cqw,1.5rem);line-height:1.55}
+  #chapter{padding-top:5cqh}
+  #chTitle{letter-spacing:.2em}
+  #welcome h1{font-size:clamp(1.35rem,6.2cqw,2rem)}
+  #audioBtn{top:10px;right:10px}
+}
+@media (max-height:520px) and (orientation:landscape){
+  #box{width:min(96vw,980px);height:94vh;height:94dvh}
+  #chBody{padding-bottom:6cqh;padding-right:30cqh}
+  #chText{font-size:clamp(.95rem,2.6cqw,1.3rem);line-height:1.4}
+  #box.mode-story #bearWrap{height:40cqh;width:calc(40cqh*.8696);bottom:12cqh}
+  #welcome{padding:5cqh 4cqw}
+  #welcome h1{font-size:clamp(1.1rem,3.4cqw,1.6rem)}
+  #box.mode-welcome #bearWrap{height:42cqh;width:calc(42cqh*.8696);left:calc(50% - 18.3cqh);bottom:22cqh}
+}

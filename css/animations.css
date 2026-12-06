@@ -1,0 +1,85 @@
+/* ================= OSITO: animaciones independientes ================= */
+.bear-anim{transform-origin:50% 100%}
+.b-torso{transform-origin:100px 205px;animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,1.035)}}
+.b-head{transform-origin:100px 108px;animation:headsway 7s ease-in-out infinite}
+@keyframes headsway{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(-3deg) translateY(-.7px)}70%{transform:rotate(3deg) translateY(.5px)}}
+.b-eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite;transition:transform .3s}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.bear.eyes-closed .b-eye{animation:none;transform:scaleY(.1)}
+.b-hearteyes{opacity:0;transition:opacity .35s}
+.b-hearteyes>g{transform-box:fill-box;transform-origin:center}
+.bear.hearteyes .b-eyes{opacity:0}
+.bear.hearteyes .b-hearteyes{opacity:1}
+.bear.hearteyes .b-hearteyes>g{animation:eyepulse .7s ease-in-out infinite}
+@keyframes eyepulse{0%,100%{transform:translate(var(--tx),var(--ty)) scale(.19)}50%{transform:translate(var(--tx),var(--ty)) scale(.23)}}
+.b-blush{opacity:.35;transition:opacity .7s}
+.bear.blushing .b-blush{opacity:1}
+
+.b-heart-in{transform-origin:0 -4px;animation:beat 2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(1)}36%{transform:scale(1.04)}48%{transform:scale(1)}}
+.b-armL,.b-armR{transition:transform .6s ease}
+.b-armL{transform-origin:52px 130px}
+.b-armR{transform-origin:148px 130px}
+.b-legL{transform-origin:70px 192px;transition:transform .5s ease}
+.b-legR{transform-origin:130px 192px;transition:transform .5s ease}
+
+/* Abrazar más fuerte */
+.bear.hug .b-heart-in{animation:squeeze .9s ease-in-out infinite}
+@keyframes squeeze{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.bear.hug .b-armL{animation:hugL .9s ease-in-out infinite}
+.bear.hug .b-armR{animation:hugR .9s ease-in-out infinite}
+@keyframes hugL{0%,100%{transform:rotate(0)}50%{transform:rotate(-11deg)}}
+@keyframes hugR{0%,100%{transform:rotate(0)}50%{transform:rotate(11deg)}}
+.bear.tender .b-head{animation:none;transform:rotate(-8deg) translateX(-2px);transition:transform 1s ease}
+.bear.giggle .b-head{animation:giggle .35s ease-in-out infinite alternate}
+@keyframes giggle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+
+/* Lanzar corazones (brazos al aire) */
+.bear.throw .b-armL{animation:throwL .55s ease-in-out 3}
+.bear.throw .b-armR{animation:throwR .55s ease-in-out 3 .27s}
+@keyframes throwL{0%,100%{transform:rotate(0)}50%{transform:rotate(-140deg)}}
+@keyframes throwR{0%,100%{transform:rotate(0)}50%{transform:rotate(140deg)}}
+
+/* Correr */
+.bear.running .bear-anim{animation:runbob .28s ease-in-out infinite}
+@keyframes runbob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5%) rotate(3deg)}}
+.bear.running .b-legL{animation:legrun .28s ease-in-out infinite alternate}
+.bear.running .b-legR{animation:legrun .28s ease-in-out infinite alternate-reverse}
+@keyframes legrun{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+.bear.flip .bear-svg{transform:scaleX(-1)}
+
+/* Sentado en la silla */
+.bear.sitting .b-legL{transform:translate(-7px,-2px) rotate(-16deg)}
+.bear.sitting .b-legR{transform:translate(7px,-2px) rotate(16deg)}
+
+/* Bailar */
+.bear.dancing .bear-anim{animation:dance .8s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-5deg)}25%{transform:translateY(-8%) rotate(0)}50%{transform:translateY(0) rotate(5deg)}75%{transform:translateY(-8%) rotate(0)}}
+.bear.dancing .b-armL{animation:armup .4s ease-in-out infinite alternate}
+.bear.dancing .b-armR{animation:armup .4s ease-in-out infinite alternate-reverse}
+@keyframes armup{from{transform:rotate(-10deg)}to{transform:rotate(-80deg)}}
+.bear.dancing .b-armR{animation-name:armupR}
+@keyframes armupR{from{transform:rotate(10deg)}to{transform:rotate(80deg)}}
+.bear.dancing .b-legL{animation:legstep .4s ease-in-out infinite alternate}
+.bear.dancing .b-legR{animation:legstep .4s ease-in-out infinite alternate-reverse}
+@keyframes legstep{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+
+/* Beber la poción (escena final) */
+.bear.drinking .b-armL{transform:rotate(-100deg)}
+.bear.gulp .b-head{animation:gulp .5s ease-in-out 3}
+@keyframes gulp{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg) translateY(-1px)}}
+
+/* Etiqueta "Siguiente" integrada en el corazón */
+.b-label{opacity:0;transition:opacity .6s;font:700 8.8px var(--sans);fill:#fff;stroke:#8e0a1e;stroke-width:.45px;paint-order:stroke;letter-spacing:.02em}
+.bear.show-label .b-label{opacity:1}
+.bear.busy .b-label{opacity:.25}
+.bear.final .b-label{opacity:0!important}
+
+/* Corazón que se abre en dos */
+.b-hl,.b-hr{transform-origin:0 30px;transition:transform 1.4s cubic-bezier(.2,1.3,.4,1)}
+.bear.open .b-hl{transform:translate(-9px,-2px) rotate(-30deg)}
+.bear.open .b-hr{transform:translate(9px,-2px) rotate(30deg)}
+.b-inner{opacity:0;transition:opacity 1s .2s}
+.bear.open .b-inner{opacity:1}
+.bear.open .b-heart-in{animation:none}
